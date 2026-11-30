@@ -1,0 +1,61 @@
+name: Publish Extension Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'manifest.json'
+      - 'background.js'
+      - 'hook.js'
+      - 'options.html'
+      - 'options.js'
+      - 'updater.js'
+      - 'updater.html'
+      - 'updater-page.js'
+      - 'updater-config.js'
+      - 'lib/**'
+      - 'icons/**'
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Read version
+        id: v
+        run: |
+          VERSION="$(python3 -c 'import json;print(json.load(open("manifest.json"))["version"])')"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+          echo "asset=PowerPlayToolkit-v$VERSION.zip" >> "$GITHUB_OUTPUT"
+      - name: Package
+        env:
+          ASSET: ${{ steps.v.outputs.asset }}
+        run: |
+          zip -r "$ASSET" manifest.json background.js hook.js options.html options.js \
+            updater.js updater.html updater-page.js updater-config.js lib icons
+          unzip -l "$ASSET"
+      - name: Create release if missing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.v.outputs.tag }}
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --target "$GITHUB_SHA" \
+              --title "Power Play Toolkit $VERSION" --generate-notes \
+              --notes "Unzip, then Load unpacked in chrome://extensions."
+          fi
+      - name: Upload zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.v.outputs.tag }}
+          ASSET: ${{ steps.v.outputs.asset }}
+        run: gh release upload "$TAG" "$ASSET" --clobber

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Power Play Toolkit settings</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;padding:26px;background:#0b1222;color:#e2e8f0;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  main{max-width:660px;margin:0 auto}
+  h1{font-size:20px;color:#7dd3fc;margin:0 0 4px}
+  .sub{color:#94a3b8;font-size:12px;margin-bottom:18px}
+  fieldset{border:1px solid #24334f;border-radius:9px;padding:14px 16px;margin:0 0 14px;background:#0f172a}
+  legend{color:#93c5fd;font-size:12px;text-transform:uppercase;letter-spacing:.5px;padding:0 6px}
+  label{display:block;margin:9px 0 3px;color:#cbd5e1;font-size:12px}
+  input,select{width:100%;background:#0b1222;border:1px solid #334155;border-radius:6px;color:#e2e8f0;padding:7px 9px;font:13px ui-monospace,monospace}
+  .row{display:flex;gap:10px}
+  .row>div{flex:1}
+  .hint{color:#94a3b8;font-size:11.5px;margin:4px 0 0}
+  .actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  button{border:0;border-radius:6px;padding:8px 12px;font-weight:700;cursor:pointer;color:#fff;background:#2563eb;font-size:12.5px}
+  button.alt{background:#334155}
+  button.green{background:#047857}
+  #msg{margin-top:10px;font-size:12px;color:#6ee7b7;min-height:18px}
+  #msg.err{color:#fca5a5}
+</style>
+</head>
+<body>
+<main>
+  <h1>Power Play Toolkit</h1>
+  <div class="sub">Everything is stored in this browser profile (chrome.storage.local). No token is ever written into the repository.</div>
+
+  <fieldset>
+    <legend>GitHub (scraping target)</legend>
+    <label>Repository (owner/name)</label>
+    <input id="repo" placeholder="Internetanyahu/references">
+    <label>Branch</label>
+    <input id="branch" placeholder="main">
+    <label>Fine-grained token with Contents: read and write on that repo</label>
+    <input id="githubToken" type="password" placeholder="github_pat_...">
+    <p class="hint">Scrapes are committed as view-source_*.txt plus sitemap.json. The token needs Contents read/write only.</p>
+  </fieldset>
+
+  <fieldset>
+    <legend>Bot API</legend>
+    <label>API key (Account -> API Keys, starts with ppusa_)</label>
+    <input id="apiKey" type="password" placeholder="ppusa_...">
+    <p class="hint">Read-only public game data. The toolkit throttles itself to stay under 20 requests/minute.</p>
+  </fieldset>
+
+  <fieldset>
+    <legend>Behaviour</legend>
+    <label>Cosponsor mode</label>
+    <select id="cosponsorMode">
+      <option value="free">Free - other-party bills only</option>
+      <option value="regular">Regular - cosponsor every bill</option>
+    </select>
+    <div class="row">
+      <div><label>Campaign target: organization %</label><input id="tOrg" type="number" min="0" max="100"></div>
+      <div><label>Recognition %</label><input id="tNr" type="number" min="0" max="100"></div>
+      <div><label>Approval %</label><input id="tApproval" type="number" min="0" max="100"></div>
+    </div>
+    <div class="row">
+      <div><label>Delay between actions (ms)</label><input id="delayMs" type="number" min="300" step="100"></div>
+      <div><label>Max campaign actions per run</label><input id="maxActionsPerRun" type="number" min="1" max="500"></div>
+    </div>
+    <p class="hint">Bills: the Dry run button in the panel inspects each bill and records what it would vote on, without voting.</p>
+  </fieldset>
+
+  <div class="actions">
+    <button id="save">Save</button>
+    <button id="test" class="alt">Test GitHub + API keys</button>
+    <button id="updater" class="alt">Open updater</button>
+  </div>
+  <div id="msg"></div>
+</main>
+<script src="options.js"></script>
+</body>
+</html>

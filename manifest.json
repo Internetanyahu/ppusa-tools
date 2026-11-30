@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "Power Play Toolkit",
+  "version": "1.0.0",
+  "description": "Power Play USA tools: campaign maxing, approval voting on bills, cosponsoring, page/bill/corp scraping to GitHub, and Bot API lookups.",
+  "permissions": [
+    "storage",
+    "scripting",
+    "unlimitedStorage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "*://powerplayusa.net/*",
+    "*://*.powerplayusa.net/*",
+    "https://api.github.com/*",
+    "https://cdn.jsdelivr.net/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Toggle Power Play Toolkit",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://powerplayusa.net/*", "*://*.powerplayusa.net/*"],
+      "js": ["hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["*://powerplayusa.net/*", "*://*.powerplayusa.net/*"],
+      "js": [
+        "lib/core.js",
+        "lib/github.js",
+        "lib/api.js",
+        "lib/sitemap.js",
+        "lib/campaign.js",
+        "lib/bills.js",
+        "lib/cosponsor.js",
+        "lib/scraper.js",
+        "lib/ui.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
