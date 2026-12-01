@@ -1,3 +1,20 @@
+### 2.0.0
+- One repo, one extension. The references collector and the PPUSA Research Dashboard
+  are folded in here; nothing else needs installing, and their repos stay as they were.
+- **Crawl** tab: paginated, resumable walk of the whole site into the configured repo,
+  with `sitemap.json`, `collector/coverage.json` and run logs. Scopes: plan, everything,
+  this page, core, bills, corporations, players, states/parties, elections, API
+  snapshots - plus cancel and clear-resume-state. Client-side chamber tables are read
+  from a hidden same-origin iframe that drives the game's own pager.
+- **Research** tab: state overview scan, open-election scan (chosen party's primary and
+  general rosters plus candidate wiki/profile records), sequential player archive
+  (1001 until the first 404), floor-bill approval analysis with voting to the
+  highest-Record option, and linked-account scans. Datasets go to `data/states/`,
+  `data/players/`, `data/active-bills/` and `data/accounts/`.
+- Dropped from the old dashboard as duplicates: its own page scrape and API sync (the
+  Scrape and API tabs do these), its updater, its cosponsor scanner (Cosponsor tab),
+  its HTML page capture, and its popup/election-index UI.
+
 ### 1.0.2
 - No custom icon. `icons/` and the manifest's `icons` and `action.default_icon`
   entries are gone, so Chrome draws its own; the updater file list and the release
@@ -103,6 +120,37 @@ Bot API client (`/api/v1`), throttled under the 20/min standard limit and honour
 The API is read-only and only exposes what the site already shows. Anything the API
 does not cover (campaign actions, bill votes, cosponsors) is done through the pages
 themselves, because the site blocks non-browser requests.
+
+## Crawl (Crawl tab)
+
+The references collector, driven from the panel. Every directory is paginated (rel=next,
+`?page=N`, pager anchors, and the game's own scroll buttons inside a hidden iframe for
+client-side chamber tables), each page is fetched as server HTML and committed as
+`view-source_https___powerplayusa.net_<path>.txt`. `sitemap.json` is the manifest, and a
+re-run skips what it lists. A page family with one example in the repo counts as
+documented, so `Crawl everything` does not re-crawl it; bills and players are enumerated
+and always topped up. Scopes: plan, everything, this page, core, bills, corporations,
+players, states/parties, elections, API snapshots.
+
+## Research (Research tab)
+
+Ported from the research dashboard, minus its duplicated scrape/API/updater/UI:
+- **State overview scan** - every `/states/{id}` page: banner stats, labeled rows,
+  tables, and the `PPUSA_STATE_MOVE` region/county data.
+- **Open-election scan** - every open-election card across all jurisdictions, the
+  selected party's displayed candidate counts, then that party's primary and general
+  rosters with candidate wiki stances and live profile metrics.
+- **Player archive** - `/users/{id}` from 1001 until the first 404, merged with
+  `/wiki/politician/{id}`, committed as 20-profile batches plus an index.
+- **Floor-bill analysis** - reads `floorBillsData` on a chamber page, opens each bill,
+  parses every vote button's Record / Showing-up tooltip, and picks the best option.
+  Voting resumes across page loads; each cast vote is verified before moving on.
+- **Account scan** - on a `/wiki/account/{id}` page, follows every linked politician,
+  captures their wiki and profile, then the state pages they belong to, and writes the
+  comparison dataset.
+
+CSRF tokens are stripped from stored HTML. Nothing here votes or spends except the
+explicit floor-bill voting buttons.
 
 ## Settings
 

@@ -67,6 +67,31 @@
     <p class="hint">Bills: the Dry run button in the panel inspects each bill and records what it would vote on, without voting.</p>
   </fieldset>
 
+  <fieldset>
+    <legend>Crawl and scans</legend>
+    <div class="row">
+      <div><label>Max list pages per directory</label><input id="maxListPages" type="number" min="1" max="400"></div>
+      <div><label>Max bills per chamber</label><input id="maxBillsPerChamber" type="number" min="10" max="5000"></div>
+    </div>
+    <div class="row">
+      <div><label>Max players</label><input id="maxUsers" type="number" min="10" max="20000"></div>
+      <div><label>Max corporations</label><input id="maxCorps" type="number" min="10" max="5000"></div>
+    </div>
+    <label>Party used for open-election rosters</label>
+    <select id="selectedParty">
+      <option value="party-color-1">Democratic Party</option>
+      <option value="party-color-2">Republican Party</option>
+      <option value="party-color-3">Independent</option>
+      <option value="party-color-6">Green Party</option>
+      <option value="party-color-28">Constitution Party</option>
+      <option value="party-color-29">Democratic Socialists of America</option>
+      <option value="party-color-30">America First Party</option>
+    </select>
+    <label>Save Bot API snapshots during a crawl</label>
+    <select id="collectApi"><option value="yes">Yes</option><option value="no">No</option></select>
+    <p class="hint">The crawl resumes from sitemap.json; bills and players are always topped up. Scans write to data/ in the same repo.</p>
+  </fieldset>
+
   <div class="actions">
     <button id="save">Save</button>
     <button id="test" class="alt">Test GitHub + API keys</button>

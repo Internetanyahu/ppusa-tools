@@ -25,6 +25,11 @@ self.UPDATER_CONFIG = {
     'lib/bills.js',
     'lib/cosponsor.js',
     'lib/scraper.js',
+    'lib/collect.js',
+    'lib/states.js',
+    'lib/players.js',
+    'lib/floorbills.js',
+    'lib/accounts.js',
     'lib/commands.js',
     'lib/ui.js',
   ]
