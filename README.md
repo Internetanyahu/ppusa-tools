@@ -1,3 +1,8 @@
+### 1.0.2
+- No custom icon. `icons/` and the manifest's `icons` and `action.default_icon`
+  entries are gone, so Chrome draws its own; the updater file list and the release
+  zip no longer carry the PNGs.
+
 ### 1.0.1
 - Three ways to show it. Besides the floating in-page panel, the toolkit now runs in
   the browser's own side panel (`panel.html`, permission `sidePanel`) and as a full

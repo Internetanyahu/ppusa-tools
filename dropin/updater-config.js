@@ -24,9 +24,5 @@ self.UPDATER_CONFIG = {
     'lib/cosponsor.js',
     'lib/scraper.js',
     'lib/ui.js',
-    'icons/icon16.png',
-    'icons/icon32.png',
-    'icons/icon48.png',
-    'icons/icon128.png'
   ]
 };
