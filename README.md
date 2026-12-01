@@ -1,3 +1,15 @@
+### 1.0.1
+- Three ways to show it. Besides the floating in-page panel, the toolkit now runs in
+  the browser's own side panel (`panel.html`, permission `sidePanel`) and as a full
+  page tab (`toolkit.html`). Setup -> *Where it opens* switches between them and the
+  toolbar icon follows the same choice; the panel header has one-click **Sidebar**
+  and **Page** buttons.
+- Every button now goes through `lib/commands.js`, a single command registry on the
+  game page, so all three homes run identical code on the same page (the one with the
+  session, the CSRF token and the DOM). The sidebar and page forward commands to that
+  tab and receive its status line and console live.
+- Side panel needs Chrome 114+; older versions fall back to the full page.
+
 # Power Play Toolkit
 
 Chrome extension for Power Play USA. Uses the game's own forms, its quote endpoint
@@ -8,6 +20,22 @@ Install: unzip → `chrome://extensions` → Developer mode → **Load unpacked*
 this folder. Click the toolbar icon on any `powerplayusa.net` page to open the panel
 (there is no on-page button). Reload the game page after installing or reloading the
 extension.
+
+## Where it opens
+
+Three homes, chosen in Setup -> *Where it opens* or from the buttons in the panel
+header. The toolbar icon opens whichever one is selected.
+
+- **In-page panel** (default) - floats top-right of the game page.
+- **Browser sidebar** - Chrome's own side panel (`panel.html`), so the game page stays
+  visible next to it while a run is going. Chrome 114+; older versions open the page.
+- **Full page** - its own tab (`toolkit.html`).
+
+The tools always execute in the game page itself, because that page holds the session,
+the CSRF token and the markup they read. The sidebar and page versions send each
+command to that tab and display its status and console live, so keep one
+`powerplayusa.net` tab open. If the header says the game tab needs a reload, reload it
+once after updating the extension.
 
 ## What it does
 

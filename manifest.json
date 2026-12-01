@@ -1,13 +1,14 @@
 {
   "manifest_version": 3,
   "name": "Power Play Toolkit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Power Play USA tools: campaign maxing, approval voting on bills, cosponsoring, page/bill/corp scraping to GitHub, and Bot API lookups.",
   "permissions": [
     "storage",
     "scripting",
     "unlimitedStorage",
-    "tabs"
+    "tabs",
+    "sidePanel"
   ],
   "host_permissions": [
     "*://powerplayusa.net/*",
@@ -28,6 +29,9 @@
       "128": "icons/icon128.png"
     }
   },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
   "content_scripts": [
     {
       "matches": ["*://powerplayusa.net/*", "*://*.powerplayusa.net/*"],
@@ -46,6 +50,7 @@
         "lib/bills.js",
         "lib/cosponsor.js",
         "lib/scraper.js",
+        "lib/commands.js",
         "lib/ui.js"
       ],
       "run_at": "document_idle"
