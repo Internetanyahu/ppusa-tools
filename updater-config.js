@@ -30,6 +30,7 @@ self.UPDATER_CONFIG = {
     'lib/players.js',
     'lib/floorbills.js',
     'lib/accounts.js',
+    'lib/targets.js',
     'lib/commands.js',
     'lib/ui.js',
   ]

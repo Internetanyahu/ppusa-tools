@@ -1,3 +1,20 @@
+### 2.1.0
+- **Targets** tab: a county-level campaign analyzer. Sweeps every county in the open
+  race and keeps one identical record per county - name, type, population, region,
+  lean, district, per-candidate county votes, party turnout, unaffiliated
+  turnout/persuasion/share - plus the game's live quote for a rally, a canvass, the
+  district canvass and a TV ad in that county. Anything the page does not publish for
+  a county lands in that row's `missing` list instead of being guessed.
+- Ranks cheapest-first by **dollars per vote**, from the quote's own "Adds about N
+  votes" line, with the statewide points and cost per point alongside. Price grows
+  with roughly the square root of population while votes grow with population, so
+  the ranking is not the same as "cheapest action": New York County canvasses at
+  about $44/vote where Saratoga is $133.
+- The stat each button raises is recorded with it: rally -> name recognition,
+  canvass and district canvass -> organization, issue ad -> approval, demographic
+  outreach -> no stat. Quoting is read-only; the analyzer never submits an action.
+- Export writes `data/campaign/{state}-{election}-{stamp}.json` plus `-latest.json`.
+
 ### 2.0.0
 - One repo, one extension. The references collector and the PPUSA Research Dashboard
   are folded in here; nothing else needs installing, and their repos stay as they were.

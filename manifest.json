@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Power Play Toolkit",
-  "version": "2.0.0",
-  "description": "Power Play USA tools: campaign/approval maxing, cosponsoring, full-site crawl into the references repo, state/election and player archives, floor-bill analysis, and Bot API lookups.",
+  "version": "2.1.0",
+  "description": "Power Play USA tools: campaign/approval maxing, a county-level campaign target analyzer, cosponsoring, full-site crawl into the references repo, state/election and player archives, floor-bill analysis, and Bot API lookups.",
   "permissions": [
     "storage",
     "scripting",
@@ -57,6 +57,7 @@
         "lib/players.js",
         "lib/floorbills.js",
         "lib/accounts.js",
+        "lib/targets.js",
         "lib/commands.js",
         "lib/ui.js"
       ],
